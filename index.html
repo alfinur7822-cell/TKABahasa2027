@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uji Coba TKA - UPT SD Negeri Sugiharjo 1</title>
+<style>
+  /* Pengaturan Dasar & Font */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
+    color: #1e293b;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Halaman Awal (Login) */
+  #login-screen {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+  }
+
+  .login-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 500px;
+    padding: 35px 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(2, 132, 199, 0.15);
+    border-top: 6px solid #0284c7;
+    text-align: center;
+  }
+
+  .school-logo {
+    width: 115px;
+    height: auto;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+  }
+
+  .header-title {
+    font-family: 'Arial Nova Cond', 'Arial Narrow', Arial, sans-serif;
+    text-align: center;
+    color: #0369a1;
+    margin-bottom: 25px;
+    line-height: 1.3;
+  }
+
+  .header-title h1 {
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+  }
+
+  .header-title h2 {
+    font-size: 20px;
+    font-weight: bold;
+    color: #0f172a;
+  }
+
+  .header-title h3 {
+    font-size: 18px;
+    font-weight: bold;
+    color: #0284c7;
+  }
+
+  .form-group {
+    text-align: left;
+    margin-bottom: 16px;
+  }
+
+  .form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: #334155;
+  }
+
+  .form-group input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+    transition: border-color 0.2s;
+  }
+
+  .form-group input:focus {
+    outline: none;
+    border-color: #0284c7;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1);
+  }
+
+  .error-msg {
+    color: #dc2626;
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-bottom: 15px;
+    display: none;
+    text-align: center;
+    font-weight: bold;
+  }
+
+  .btn-primary {
+    width: 100%;
+    padding: 12px;
+    background-color: #0284c7;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+
+  .btn-primary:hover {
+    background-color: #0369a1;
+  }
+
+  .creator-credit {
+    position: fixed;
+    bottom: 14px;
+    right: 20px;
+    font-size: 13px;
+    color: #475569;
+    font-weight: bold;
+    background: rgba(255, 255, 255, 0.8);
+    padding: 5px 12px;
+    border-radius: 20px;
+  }
+
+  /* Pop Up Petunjuk */
+  .modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(15, 23, 42, 0.65);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+  }
+
+  .modal-box {
+    background: #ffffff;
+    width: 100%;
+    max-width: 520px;
+    border-radius: 14px;
+    padding: 28px 32px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .modal-header {
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #0369a1;
+  }
+
+  .identity-summary {
+    background: #f1f5f9;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .instructions-box {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+
+  .instructions-box ol {
+    padding-left: 20px;
+    margin-top: 8px;
+    margin-bottom: 12px;
+  }
+
+  .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .btn-start {
+    background-color: #16a34a;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-start:hover {
+    background-color: #15803d;
+  }
+
+  /* Halaman Ujian */
+  #exam-screen {
+    display: none;
+    flex-direction: column;
+    min-height: 100vh;
+    background: #f8fafc;
+  }
+
+  .exam-topbar {
+    background: #0284c7;
+    color: white;
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+
+  .exam-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .exam-topbar-left img {
+    width: 38px;
+    height: auto;
+    background: white;
+    border-radius: 6px;
+    padding: 2px;
+  }
+
+  .exam-topbar-title {
+    font-family: 'Arial Nova Cond', 'Arial Narrow', Arial, sans-serif;
+    font-size: 17px;
+    font-weight: bold;
+  }
+
+  .timer-badge {
+    background: #0f172a;
+    color: #38bdf8;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 15px;
+    letter-spacing: 1px;
+  }
+
+  .exam-container {
+    display: flex;
+    flex: 1;
+    max-width: 1280px;
+    width: 100%;
+    margin: 20px auto;
+    gap: 20px;
+    padding: 0 20px;
+    align-items: flex-start;
+  }
+
+  /* Area Soal (Kiri) */
+  .question-panel {
+    flex: 1;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 28px 32px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border: 1px solid #e2e8f0;
+  }
+
+  .question-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1.5px solid #e2e8f0;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+  }
+
+  .q-number-badge {
+    background: #0284c7;
+    color: white;
+    padding: 5px 14px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 14px;
+  }
+
+  .q-type-label {
+    font-size: 12px;
+    font-weight: bold;
+    color: #64748b;
+    background: #f1f5f9;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+
+  /* Aturan Font Soal: Arial 11pt & Sumber Arial 8pt miring */
+  .q-instruction,
+  .q-stimulus,
+  .q-stem,
+  .option-text,
+  .cat-table td,
+  .cat-table th {
+    font-family: Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.6;
+    color: #0f172a;
+  }
+
+  .q-instruction {
+    font-weight: bold;
+    color: #0369a1;
+    margin-bottom: 12px;
+    background: #f0f9ff;
+    padding: 8px 12px;
+    border-left: 4px solid #0284c7;
+    border-radius: 4px;
+  }
+
+  .q-stimulus {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    padding: 16px 18px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    text-align: justify;
+  }
+
+  .q-stimulus p {
+    margin-bottom: 10px;
+    text-indent: 24px;
+  }
+
+  .q-stimulus p:last-child {
+    margin-bottom: 0;
+  }
+
+  .q-stimulus.no-indent p {
+    text-indent: 0;
+    margin-bottom: 4px;
+  }
+
+  .q-source {
+    font-family: Arial, sans-serif;
+    font-size: 8pt;
+    font-style: italic;
+    margin-top: 8px;
+    color: #475569;
+  }
+
+  .q-source a {
+    color: #0000EE;
+    text-decoration: underline;
+  }
+
+  .q-stem {
+    margin-bottom: 18px;
+    font-weight: normal;
+  }
+
+  /* Pilihan Ganda Tunggal (Lingkaran A/B/C/D) */
+  .pg-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .pg-option-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 14px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .pg-option-item:hover {
+    background-color: #f8fafc;
+    border-color: #94a3b8;
+  }
+
+  .pg-circle {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    border-radius: 50%;
+    border: 2px solid #64748b;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 13px;
+    color: #334155;
+    background-color: #ffffff;
+    transition: all 0.15s;
+  }
+
+  .pg-option-item.selected {
+    background-color: #eff6ff;
+    border-color: #0284c7;
+  }
+
+  .pg-option-item.selected .pg-circle {
+    background-color: #0284c7;
+    border-color: #0284c7;
+    color: #ffffff;
+  }
+
+  /* MCMA (3 Opsi Kotak Centang) */
+  .mcma-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .mcma-option-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 14px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .mcma-option-item:hover {
+    background-color: #f8fafc;
+    border-color: #94a3b8;
+  }
+
+  .mcma-box {
+    width: 26px;
+    height: 26px;
+    min-width: 26px;
+    border: 2px solid #64748b;
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 16px;
+    color: #ffffff;
+    background-color: #ffffff;
+    transition: all 0.15s;
+  }
+
+  .mcma-option-item.selected {
+    background-color: #eff6ff;
+    border-color: #0284c7;
+  }
+
+  .mcma-option-item.selected .mcma-box {
+    background-color: #0284c7;
+    border-color: #0284c7;
+  }
+
+  /* Soal Kategori (Tabel 3 Kolom: Pernyataan, Benar, Salah) */
+  .cat-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+  }
+
+  .cat-table th, .cat-table td {
+    border: 1.5px solid #cbd5e1;
+    padding: 10px 14px;
+  }
+
+  .cat-table th {
+    background-color: #e0f2fe;
+    color: #0369a1;
+    font-weight: bold;
+    text-align: center;
+  }
+
+  .cat-table th:first-child {
+    text-align: left;
+  }
+
+  .cat-check-cell {
+    text-align: center;
+    width: 90px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s;
+  }
+
+  .cat-check-cell:hover {
+    background-color: #f1f5f9;
+  }
+
+  .cat-check-box {
+    width: 24px;
+    height: 24px;
+    border: 2px solid #64748b;
+    border-radius: 4px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 15px;
+    background: #ffffff;
+    color: #ffffff;
+  }
+
+  .cat-check-cell.selected .cat-check-box {
+    background-color: #16a34a;
+    border-color: #16a34a;
+  }
+
+  /* Tombol Bawah Soal */
+  .question-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1.5px solid #e2e8f0;
+  }
+
+  .left-actions {
+    display: flex;
+    gap: 12px;
+  }
+
+  .btn-action {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+
+  .btn-action:hover {
+    opacity: 0.9;
+  }
+
+  .btn-skip {
+    background-color: #64748b;
+    color: white;
+  }
+
+  .btn-doubt {
+    background-color: #f59e0b;
+    color: white;
+  }
+
+  .btn-finish {
+    background-color: #16a34a;
+    color: white;
+    display: none;
+  }
+
+  /* Navigasi Nomor Soal (Kanan Atas) */
+  .nav-panel {
+    width: 290px;
+    min-width: 290px;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border: 1px solid #e2e8f0;
+    position: sticky;
+    top: 20px;
+  }
+
+  .nav-title {
+    font-weight: bold;
+    font-size: 15px;
+    color: #0f172a;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1.5px solid #e2e8f0;
+    text-align: center;
+  }
+
+  .nav-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .nav-btn {
+    aspect-ratio: 1 / 1;
+    border: 1.5px solid #cbd5e1;
+    background-color: #ffffff;
+    color: #334155;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  /* Status Warna Menu Nomor Soal */
+  .nav-btn.answered {
+    background-color: #16a34a; /* Hijau: Sudah dikerjakan */
+    border-color: #16a34a;
+    color: #ffffff;
+  }
+
+  .nav-btn.doubt {
+    background-color: #f59e0b; /* Kuning/Oranye: Ragu-ragu */
+    border-color: #f59e0b;
+    color: #ffffff;
+  }
+
+  .nav-btn.active {
+    background-color: #0284c7; /* Biru: Halaman soal yang sedang dibuka */
+    border-color: #0369a1;
+    color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.3);
+  }
+
+  .nav-legend {
+    font-size: 12px;
+    color: #475569;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 12px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .legend-box {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    border: 1px solid #cbd5e1;
+  }
+
+  /* Halaman Hasil Akhir */
+  #result-screen {
+    display: none;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .result-card {
+    background: #ffffff;
+    max-width: 540px;
+    width: 100%;
+    padding: 40px 35px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(2, 132, 199, 0.15);
+    border-top: 6px solid #16a34a;
+  }
+
+  .result-card h1 {
+    font-size: 28px;
+    color: #16a34a;
+    margin-bottom: 12px;
+  }
+
+  .result-card p {
+    font-size: 16px;
+    color: #334155;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  .score-box {
+    background: #f0fdf4;
+    border: 2px solid #86efac;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .score-value {
+    font-size: 48px;
+    font-weight: bold;
+    color: #15803d;
+  }
+
+  .student-result-info {
+    font-size: 14px;
+    color: #475569;
+    margin-top: 15px;
+    background: #f8fafc;
+    padding: 12px;
+    border-radius: 8px;
+  }
+
+  @media (max-width: 850px) {
+    .exam-container {
+      flex-direction: column-reverse;
+    }
+    .nav-panel {
+      width: 100%;
+      position: static;
+    }
+    .nav-grid {
+      grid-template-columns: repeat(10, 1fr);
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 1. HALAMAN AWAL (LOGIN) -->
+  <div id="login-screen">
+    <div class="login-card">
+      <img src="LOGO UPT SD NEGERI SUGIHARJO 1 (2)_3.png" alt="Logo UPT SD Negeri Sugiharjo 1" class="school-logo" onerror="this.style.display='none'">
+      <div class="header-title">
+        <h1>UJI COBA TES KEMAMPUAN AKADEMIK (TKA)</h1>
+        <h2>UPT SD NEGERI SUGIHARJO 1</h2>
+        <h3>TAHUN 2027</h3>
+      </div>
+
+      <div id="login-error" class="error-msg"></div>
+
+      <div class="form-group">
+        <label for="input-nama">Nama Lengkap</label>
+        <input type="text" id="input-nama" placeholder="Masukkan nama lengkap Anda" autocomplete="off">
+      </div>
+
+      <div class="form-group">
+        <label for="input-nisn">NISN</label>
+        <input type="text" id="input-nisn" placeholder="Masukkan Nomor Induk Siswa Nasional" autocomplete="off">
+      </div>
+
+      <div class="form-group">
+        <label for="input-token">Token Ujian</label>
+        <input type="text" id="input-token" placeholder="Masukkan token ujian" autocomplete="off">
+      </div>
+
+      <button class="btn-primary" onclick="validateLogin()">Masuk</button>
+    </div>
+
+    <div class="creator-credit">Dibuat oleh: Alfi Nur Faizah</div>
+  </div>
+
+  <!-- 2. POP UP IDENTITAS & PETUNJUK -->
+  <div id="instruction-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">Konfirmasi Data Peserta & Petunjuk Pengerjaan</div>
+      <div class="identity-summary" id="modal-identity-info"></div>
+      <div class="instructions-box">
+        <strong>Petunjuk Pengerjaan Soal:</strong>
+        <ol>
+          <li>Soal terdiri dari 30 butir soal dengan waktu mengerjakan maksimal 75 menit.</li>
+          <li>Periksa Kembali jawaban Anda. Pastikan Anda menjawab dengan benar.</li>
+        </ol>
+        <p><strong>Selamat mengerjakan!</strong></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-start" onclick="startExam()">Saya Mengerti, Saya Siap Mengerjakan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. HALAMAN PENGERJAAN SOAL -->
+  <div id="exam-screen">
+    <div class="exam-topbar">
+      <div class="exam-topbar-left">
+        <img src="LOGO UPT SD NEGERI SUGIHARJO 1 (2)_3.png" alt="Logo" onerror="this.style.display='none'">
+        <div>
+          <div class="exam-topbar-title">UJI COBA TKA - UPT SD NEGERI SUGIHARJO 1</div>
+          <div style="font-size: 12px; opacity: 0.9;" id="topbar-student-name"></div>
+        </div>
+      </div>
+      <div class="timer-badge" id="timer-display">75:00</div>
+    </div>
+
+    <div class="exam-container">
+      <!-- Panel Kiri: Konten Soal -->
+      <div class="question-panel">
+        <div class="question-header-bar">
+          <span class="q-number-badge" id="q-number-title">Soal Nomor 1</span>
+          <span class="q-type-label" id="q-type-badge">Pilihan Ganda</span>
+        </div>
+
+        <div id="q-instruction-box" class="q-instruction"></div>
+        <div id="q-stimulus-box" class="q-stimulus" style="display:none;"></div>
+        <div id="q-stem-box" class="q-stem"></div>
+        <div id="q-options-box"></div>
+
+        <div class="question-actions">
+          <div class="left-actions">
+            <button class="btn-action btn-skip" onclick="skipQuestion()">Lewati</button>
+            <button class="btn-action btn-doubt" onclick="toggleDoubt()">Ragu-ragu</button>
+          </div>
+          <button class="btn-action btn-finish" id="btn-finish-exam" onclick="confirmFinishExam()">Selesai</button>
+        </div>
+      </div>
+
+      <!-- Panel Kanan: Navigasi Nomor Soal 1 - 30 -->
+      <div class="nav-panel">
+        <div class="nav-title">Nomor Soal</div>
+        <div class="nav-grid" id="nav-grid-container"></div>
+        <div class="nav-legend">
+          <div class="legend-item"><span class="legend-box" style="background:#0284c7; border-color:#0284c7;"></span> Sedang dibuka</div>
+          <div class="legend-item"><span class="legend-box" style="background:#16a34a; border-color:#16a34a;"></span> Sudah dikerjakan</div>
+          <div class="legend-item"><span class="legend-box" style="background:#f59e0b; border-color:#f59e0b;"></span> Ragu-ragu</div>
+          <div class="legend-item"><span class="legend-box" style="background:#ffffff;"></span> Belum dikerjakan</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. HALAMAN HASIL AKHIR -->
+  <div id="result-screen">
+    <div class="result-card">
+      <h1>Selamat!</h1>
+      <p>Anda telah menyelesaikan Uji Coba Tes Kemampuan Akademik (TKA). Nilai yang anda dapatkan adalah</p>
+      <div class="score-box">
+        <div class="score-value" id="final-score-display">0.00</div>
+      </div>
+      <div class="student-result-info" id="result-student-details"></div>
+    </div>
+  </div>
+
+<script>
+  // Data Stimulus Bersama
+  const stim1_3 = `
+    <p>Desa Sukamaju dikenal sebagai sentra pengrajin anyaman bambu di wilayah pegunungan. Sejak puluhan tahun lalu, warga memanfaatkan rumpun bambu apus yang tumbuh subur di lereng bukit untuk dijadikan berbagai perabot rumah tangga, seperti bakul, tampah, dan tudung saji. Keunggulan bambu apus terletak pada seratnya yang panjang, lentur, serta tidak mudah patah saat dianyam.</p>
+    <p>Namun, dalam lima tahun terakhir, permintaan perabot anyaman tradisional mulai menurun karena masyarakat beralih ke produk berbahan plastik yang lebih murah. Melihat kondisi tersebut, Pak Danu mengajak para pemuda desa membentuk kelompok kreatif. Mereka berinovasi membuat produk anyaman modern, seperti kap lampu hias, tas jinjing, dan tempat tisu estetis yang dipasarkan melalui <i>lokapasar</i> (<i>marketplace</i>). Kini, kerajinan bambu Desa Sukamaju kembali bangkit dan bahkan menembus pasar ekspor.</p>
+  `;
+
+  const stim4_6 = `
+    <p>Mentari pagi baru saja menyembul di balik bukit ketika Raka sudah bersiap dengan sepatu bot karetnya. Hari ini adalah jadwalnya membantu Kakek memanen stroberi di kebun belakang rumah. Udara dingin pegunungan tidak menyurutkan semangat Raka. Dengan hati-hati, ia memetik buah stroberi yang sudah berwarna merah menyala agar tidak memar.</p>
+    <p>"Ingat, Ka, pilih yang merahnya merata. Yang masih berwarna putih kemerahan biarkan dulu supaya manisnya sempurna besok," pesan Kakek sambil tersenyum ramah. Raka mengangguk mantap. Baru saja keranjangnya terisi setengah, tiba-tiba terdengar suara cicit pelan dari balik rimbun daun stroberi. Seekor anak burung pipit terjatuh dari sarangnya dan sayap kirinya tampak terkulai lemas. Raka segera menghentikan aktivitas memetiknya, lalu mengambil sapu tangan bersih untuk membungkus anak burung itu dengan lembut.</p>
+  `;
+
+  const stim13_15 = `
+    <p>Terumbu karang sering dijuluki sebagai "hutan hujan di dasar laut" karena keanekaragaman hayatinya yang luar biasa tinggi. Meskipun luas terumbu karang hanya mencakup kurang dari satu persen dasar samudra, ekosistem ini menjadi rumah bagi sekitar 25 persen seluruh spesies ikan laut di dunia. Terumbu karang terbentuk dari kumpulan hewan kecil bernama polip karang yang mengeluarkan kerangka kapur keras selama ribuan tahun.</p>
+    <p>Selain menjadi tempat berlindung dan mencari makan bagi biota laut, terumbu karang juga berfungsi sebagai benteng alami yang memecah gelombang besar sebelum mencapai pesisir pantai. Sayangnya, kenaikan suhu air laut akibat perubahan iklim memicu peristiwa pemutihan karang (<i>coral bleaching</i>). Jika suhu air laut terus meningkat dalam waktu lama, polip karang akan kehilangan alga simbiotiknya, memutih, dan akhirnya mati.</p>
+  `;
+
+  const stim16_18 = `
+    <p>Di tepi hutan jati, hiduplah seekor tupai bernama Kiko yang sangat pandai menyimpan cadangan makanan. Saat musim kemarau tiba, banyak hewan kesulitan mencari buah-buahan. Berbeda dengan Kiko, lubang pohonnya penuh dengan biji kenari dan kacang hutan yang ia kumpulkan sejak musim hujan.</p>
+    <p>Suatu siang, Boni si kelinci datang dengan langkah gontai karena sudah dua hari belum menemukan umbi-umbian. Tanpa ragu, Kiko membagikan separuh persediaan kacangnya kepada Boni. "Terima kasih, Kiko. Aku berjanji mulai musim hujan nanti aku juga akan rajin menabung makanan sepertimu," ujar Boni terharu.</p>
+  `;
+
+  const stim22_24 = `
+    <p>Hujan asam merupakan fenomena turunnya air hujan yang memiliki kadar keasaman (pH) di bawah 5,6. Fenomena ini umumnya dipicu oleh tingginya emisi gas sulfur dioksida (SO<sub>2</sub>) dan nitrogen oksida (NO<sub>x</sub>) ke atmosfer. Gas-gas tersebut sebagian besar berasal dari pembakaran bahan bakar fosil pada pembangkit listrik, pabrik industri, serta asap kendaraan bermotor.</p>
+    <p>Ketika gas polutan tersebut bereaksi dengan uap air, oksigen, dan zat kimia lain di awan, terbentuklah senyawa asam sulfat dan asam nitrat yang kemudian jatuh ke bumi bersama air hujan. Dampak hujan asam sangat merugikan, antara lain merusak jaringan daun tumbuhan, menurunkan kesuburan tanah, mencemari ekosistem danau sehingga ikan-ikan mati, serta mempercepat pengkaratan pada jembatan besi dan pelapukan bangunan bersejarah.</p>
+  `;
+
+  // Bank 30 Butir Soal
+  const questions = [
+    // BAGIAN A: PG TUNGGAL (1 - 12)
+    {
+      no: 1, type: 'pg',
+      instruction: 'Pilihlah satu jawaban yang paling tepat pada huruf A, B, C, atau D!',
+      stimulus: '<strong>Bacalah teks berikut dengan saksama untuk menjawab soal nomor 1 sampai 3!</strong>' + stim1_3,
+      stem: 'Ide pokok paragraf kedua pada teks bacaan di atas adalah ....',
+      options: [
+        'Keunggulan serat bambu apus sebagai bahan dasar pembuatan anyaman',
+        'Kebangkitan kerajinan bambu Desa Sukamaju melalui inovasi produk modern',
+        'Persaingan harga antara perabot rumah tangga berbahan plastik dan bambu',
+        'Peran pemerintah daerah dalam mempromosikan kerajinan ke pasar ekspor'
+      ],
+      answer: 1 // B
+    },
+    {
+      no: 2, type: 'pg',
+      instruction: 'Pilihlah satu jawaban yang paling tepat pada huruf A, B, C, atau D!',
+      stimulus: '<strong>Bacalah teks berikut dengan saksama untuk menjawab soal nomor 1 sampai 3!</strong>' + stim1_3,
+      stem: 'Mengapa warga Desa Sukamaju memilih bambu apus sebagai bahan utama pembuatan anyaman?',
+      options: [
+        'Harganya jauh lebih murah dibandingkan bahan plastik',
+        'Mudah ditanam di halaman rumah setiap penduduk desa',
+        'Memiliki serat yang panjang, lentur, dan tidak mudah patah',
+        'Warna batangnya mengilap sehingga tidak perlu dicat ulang'
+      ],
+      answer: 2 // C
+    },
+    {
+      no: 3, type: 'pg',
+      instruction: 'Pilihlah satu jawaban yang paling tepat pada huruf A, B, C, atau D!',
+      stimulus: '<strong>Bacalah teks berikut dengan saksama untuk menjawab soal nomor 1 sampai 3!</strong>' + stim1_3,
+      stem: "Makna kata bercetak miring <i>'lokapasar'</i> pada paragraf kedua adalah ....",
+      options: [
+        'pasar tradisional yang hanya buka pada hari tertentu',
+        'pusat perbelanjaan modern di tengah kota besar',
+        'pameran kerajinan daerah tingkat nasional',
+        'tempat jual beli barang dan jasa secara daring melalui internet'
+      ],
+      answer: 3 // D
+    },
+    {
+      no: 4, type: 'pg',
+      instruction: 'Pilihlah satu jawaban yang paling tepat pada huruf A, B, C, atau D!',
+      stimulus: '<strong>Bacalah kutipan cerita berikut untuk menjawab soal nomor 4 sampai 6!</strong>' + stim4_6,
+      stem: 'Watak tokoh Raka berdasarkan kutipan cerita tersebut adalah ....',
+      options: [
+        'ceroboh dan tergesa-gesa',
+        'penyayang dan penurut',
+        'pemalu dan pendiam',
+        'keras kepala dan mandiri'
+      ],
+      answer: 1 // B
+    },
+    {
+      no: 5, type: 'pg',
+      instruction: 'Pilihlah satu jawaban yang paling tepat pada huruf A, B, C, atau D!',
+      stimulus: '<strong>Bacalah kutipan cerita berikut untuk menjawab soal nomor 4 sampai 6!</strong>' + stim4_6,
+      stem: 'Latar waktu dan tempat yang tergambar pada kutipan cerita tersebut adalah ....',
+      options: [
+        'pagi hari di kebun stroberi',
+        'siang hari di teras rumah Kakek',
+        'sore hari di lereng perbukitan',
+        'pagi hari di dalam kandang burung'
+      ],
+      answer: 0 // A
+    },
+    {
+      no: 6, type: 'pg',
+      instruction: 'Pilihlah satu jawaban yang paling tepat pada huruf A, B, C, atau D!',
+      stimulus: '<strong>Bacalah kutipan cerita berikut untuk menjawab soal nomor 4 sampai 6!</strong>' + stim4_6,
+      stem: 'Amanat yang dapat dipetik dari kutipan cerita di atas adalah ....',
+      options: [
+        'Kita harus memanen buah sebelum matahari terbit agar tetap segar',
+        'Gunakan sepatu bot saat bekerja di kebun agar tidak terpeleset',
+        'Hendaknya kita menyayangi sesama makhluk hidup dan menolong yang lemah',
+        'Dengarkan nasihat orang tua hanya ketika sedang bekerja bersama'
+      ],
+      answer: 2 // C
+    },
+    {
+      no: 7, type: 'pg',
+      instruction: 'Pilihlah satu jawaban yang paling tepat pada huruf A, B, C, atau D!',
+      stimulus: `<div class="no-indent"><p><strong>Bacalah pantun berikut!</strong></p><p>Jalan-jalan ke Kota Blitar,</p><p>Jangan lupa membeli sukun.</p><p>Jika ingin menjadi pintar,</p><p>................................................</p></div>`,
+      noIndent: true,
+      stem: 'Larik yang tepat untuk melengkapi bagian isi pantun tersebut adalah ....',
+      options: [
+        'Hormatilah guru setiap hari',
+        'Belajarlah dengan giat dan tekun',
+        'Rajinlah membantu ibu di dapur',
+        'Bermainlah bersama teman sekelas'
+      ],
+      answer: 1 // B
+    },
+    {
+      no: 8, type: 'pg',
+      instruction: 'Pilihlah satu jawaban yang paling tepat pada huruf A, B, C, atau D!',
+      stimulus: `<p><strong>Perhatikan kalimat berikut!</strong></p><p>"Meskipun hujan turun sangat deras, para relawan tetap menyalurkan bantuan logistik kepada warga terdampak banjir."</p>`,
+      noIndent: true,
+      stem: 'Hubungan antarklausa yang terdapat dalam kalimat majemuk bertingkat di atas menyatakan hubungan ....',
+      options: [
+        'sebab-akibat',
+        'tujuan',
+        'pertentangan / konsesif',
+        'syarat'
+      ],
+      answer: 2 // C
+    },
+    {
+      no: 9, type: 'pg',
+      instruction: 'Pilihlah satu jawaban yang paling tepat pada huruf A, B, C, atau D!',
+      stimulus: `<p><strong>Cermati penggunaan ejaan pada kalimat-kalimat berikut!</strong></p><p>(1) Paman baru saja pulang dari pulau Kalimantan membawa oleh-oleh.</p><p>(2) Setiap hari Senin, siswa SD Nusantara melaksanakan upacara bendera.</p><p>(3) Ibu membeli Jeruk Bali dan Pisang Ambon di pasar pagi.</p><p>(4) Sungai Bengawan Solo melintasi beberapa kabupaten di Jawa Tengah dan Jawa Timur.</p>`,
+      noIndent: true,
+      stem: 'Penggunaan huruf kapital yang tepat terdapat pada kalimat nomor ....',
+      options: [
+        '(1) dan (2)',
+        '(1) dan (3)',
+        '(2) dan (4)',
+        '(3) dan (4)'
+      ],
+      answer: 2 // C
+    },
+    {
+      no: 10, type: 'pg',
+      instruction: 'Pilihlah satu jawaban yang paling tepat pada huruf A, B, C, atau D!',
+      stimulus: `<p><strong>Bacalah teks petunjuk acak berikut!</strong></p><p>(1) Tekan tombol daya (<i>power</i>) pada bagian atas mesin blender.</p><p>(2) Masukkan potongan buah mangga, air matang, dan sedikit madu ke dalam tabung.</p><p>(3) Pastikan tutup tabung blender sudah terpasang dengan rapat.</p><p>(4) Tuangkan jus mangga yang sudah halus ke dalam gelas saji.</p><p>(5) Tunggu selama kurang lebih satu menit hingga buah hancur merata.</p>`,
+      noIndent: true,
+      stem: 'Urutan petunjuk membuat jus mangga yang tepat adalah ....',
+      options: [
+        '(2) – (3) – (1) – (5) – (4)',
+        '(2) – (1) – (3) – (5) – (4)',
+        '(3) – (2) – (1) – (4) – (5)',
+        '(2) – (3) – (5) – (1) – (4)'
+      ],
+      answer: 0 // A
+    },
+    {
+      no: 11, type: 'pg',
+      instruction: 'Pilihlah satu jawaban yang paling tepat pada huruf A, B, C, atau D!',
+      stimulus: `<p><strong>Bacalah kutipan pidato berikut!</strong></p><p>"Teman-teman yang saya banggakan, sampah plastik membutuhkan waktu ratusan tahun untuk terurai di dalam tanah. Jika kita terus membuang sampah plastik sembarangan, lingkungan kita akan tercemar dan banjir akan mudah terjadi. Oleh karena itu, mari kita biasakan membawa botol minum sendiri dan mengurangi penggunaan kantong plastik sekali pakai."</p>`,
+      stem: 'Tujuan utama kutipan pidato tersebut adalah ....',
+      options: [
+        'Menginformasikan proses pembuatan kantong plastik di pabrik',
+        'Mengajak pendengar mengurangi penggunaan plastik demi menjaga lingkungan',
+        'Melaporkan jumlah sampah plastik yang menumpuk di sungai kota',
+        'Melarang masyarakat membeli minuman kemasan di kantin sekolah'
+      ],
+      answer: 1 // B
+    },
+    {
+      no: 12, type: 'pg',
+      instruction: 'Pilihlah satu jawaban yang paling tepat pada huruf A, B, C, atau D!',
+      stimulus: '',
+      stem: "Setelah memenangkan lomba pidato tingkat provinsi, Nadira tetap bersikap <strong>rendah hati</strong> dan tidak pernah menyombongkan pialanya di depan teman-teman.<br><br>Ungkapan yang memiliki arti sama dengan 'rendah hati' pada kalimat tersebut adalah ....",
+      options: [
+        'besar kepala',
+        'tinggi hati',
+        'tidak tinggi hati',
+        'buah bibir'
+      ],
+      answer: 2 // C
+    },
+
+    // BAGIAN B: PG KATEGORI - BENAR / SALAH (13 - 21)
+    {
+      no: 13, type: 'kategori',
+      instruction: 'Bacalah teks dengan cermat, lalu tentukan apakah setiap pernyataan di dalam tabel bernilai BENAR atau SALAH dengan memberi tanda centang (✓) pada kolom yang sesuai!',
+      stimulus: '<strong>Cermati teks informasi berikut untuk mengerjakan soal nomor 13 sampai 15!</strong>' + stim13_15,
+      stem: 'Berdasarkan informasi pada paragraf pertama teks di atas, tentukan kebenaran pernyataan-pernyataan berikut!',
+      statements: [
+        'Terumbu karang menutupi lebih dari separuh luas seluruh dasar samudra di dunia.',
+        'Sekitar seperempat spesies ikan laut bergantung pada ekosistem terumbu karang sebagai tempat hidup.',
+        'Kerangka keras terumbu karang dihasilkan oleh hewan mikroskopis yang disebut polip karang.'
+      ],
+      answer: ['Salah', 'Benar', 'Benar']
+    },
+    {
+      no: 14, type: 'kategori',
+      instruction: 'Bacalah teks dengan cermat, lalu tentukan apakah setiap pernyataan di dalam tabel bernilai BENAR atau SALAH dengan memberi tanda centang (✓) pada kolom yang sesuai!',
+      stimulus: '<strong>Cermati teks informasi berikut untuk mengerjakan soal nomor 13 sampai 15!</strong>' + stim13_15,
+      stem: 'Berdasarkan paragraf kedua teks bacaan tersebut, tentukan apakah pernyataan berikut Benar atau Salah!',
+      statements: [
+        'Terumbu karang berperan membantu mengurangi dampak hantaman ombak besar di wilayah pesisir.',
+        'Peristiwa pemutihan karang terjadi karena suhu air laut menjadi terlalu dingin secara mendadak.',
+        'Hilangnya alga simbiotik pada polip karang dapat menyebabkan kematian terumbu karang.'
+      ],
+      answer: ['Benar', 'Salah', 'Benar']
+    },
+    {
+      no: 15, type: 'kategori',
+      instruction: 'Bacalah teks dengan cermat, lalu tentukan apakah setiap pernyataan di dalam tabel bernilai BENAR atau SALAH dengan memberi tanda centang (✓) pada kolom yang sesuai!',
+      stimulus: '<strong>Cermati teks informasi berikut untuk mengerjakan soal nomor 13 sampai 15!</strong>' + stim13_15,
+      stem: 'Perhatikan kaidah kebahasaan dan kosakata yang digunakan dalam teks "Terumbu Karang" di atas! Tentukan kebenaran pernyataan berikut!',
+      statements: [
+        "Kata 'biota' pada paragraf kedua bermakna keseluruhan flora dan fauna yang terdapat di suatu daerah.",
+        'Frasa "hutan hujan di dasar laut" merupakan ungkapan kiasan (metafora) untuk menggambarkan kekayaan hayati karang.',
+        'Teks di atas termasuk jenis teks fiksi karena memuat julukan imajinatif tentang dasar laut.'
+      ],
+      answer: ['Benar', 'Benar', 'Salah']
+    },
+    {
+      no: 16, type: 'kategori',
+      instruction: 'Bacalah teks dengan cermat, lalu tentukan apakah setiap pernyataan di dalam tabel bernilai BENAR atau SALAH dengan memberi tanda centang (✓) pada kolom yang sesuai!',
+      stimulus: '<strong>Bacalah fabel singkat berikut untuk mengerjakan soal nomor 16 sampai 18!</strong>' + stim16_18,
+      stem: 'Berdasarkan isi cerita fabel di atas, tentukan kebenaran pernyataan-pernyataan berikut!',
+      statements: [
+        'Kiko mengalami kelaparan saat musim kemarau karena lupa mengumpulkan makanan.',
+        'Kiko menunjukkan sikap dermawan dengan berbagi cadangan makanan kepada Boni.',
+        'Boni menyadari kesalahannya dan bertekad menyiapkan persediaan makanan di masa depan.'
+      ],
+      answer: ['Salah', 'Benar', 'Benar']
+    },
+    {
+      no: 17, type: 'kategori',
+      instruction: 'Bacalah teks dengan cermat, lalu tentukan apakah setiap pernyataan di dalam tabel bernilai BENAR atau SALAH dengan memberi tanda centang (✓) pada kolom yang sesuai!',
+      stimulus: '<strong>Bacalah fabel singkat berikut untuk mengerjakan soal nomor 16 sampai 18!</strong>' + stim16_18,
+      stem: 'Perhatikan unsur intrinsik dan makna kata dalam kutipan fabel tersebut! Tentukan nilai Benar atau Salah untuk setiap pernyataan berikut!',
+      statements: [
+        "Kata 'gontai' pada paragraf kedua menggambarkan cara berjalan Boni yang lemah dan tidak bertenaga.",
+        'Konflik utama dalam cerita tersebut adalah pertengkaran antara Kiko dan Boni memperebutkan lubang pohon.',
+        'Pesan moral cerita tersebut mengajarkan pentingnya hidup hemat, mempersiapkan masa depan, dan gemar berbagi.'
+      ],
+      answer: ['Benar', 'Salah', 'Benar']
+    },
+    {
+      no: 18, type: 'kategori',
+      instruction: 'Tentukan apakah setiap pernyataan di dalam tabel bernilai BENAR atau SALAH dengan memberi tanda centang (✓) pada kolom yang sesuai!',
+      stimulus: '',
+      stem: 'Cermati penulisan kalimat dan tanda baca di bawah ini, lalu tentukan apakah setiap pernyataan bernilai Benar atau Salah!',
+      statements: [
+        'Kalimat "Di mana rumah Kiko berada?" menggunakan kata tanya untuk menanyakan tempat dengan tanda baca yang tepat.',
+        'Penulisan kata depan pada kalimat "Kiko menyimpan kacang didalam lubang pohon" sudah sesuai kaidah EYD.',
+        'Kalimat "Wah, lezat sekali kacang kenari pemberianmu!" merupakan kalimat seruan yang menyatakan kekaguman.'
+      ],
+      answer: ['Benar', 'Salah', 'Benar']
+    },
+    {
+      no: 19, type: 'kategori',
+      instruction: 'Tentukan apakah setiap pernyataan di dalam tabel bernilai BENAR atau SALAH dengan memberi tanda centang (✓) pada kolom yang sesuai!',
+      stimulus: '',
+      stem: 'Perhatikan kalimat aktif dan pasif berikut ini, lalu tentukan kebenaran setiap pernyataan!',
+      statements: [
+        'Kalimat "Ayah menanam bibit pohon mangga di halaman belakang" merupakan kalimat aktif transitif.',
+        'Bentuk pasif yang tepat dari kalimat "Ibu menyiram bunga anggrek setiap pagi" adalah "Bunga anggrek disiram Ibu setiap pagi".',
+        'Kalimat "Adik tertidur pulas di sofa ruang tamu" memiliki objek sehingga dapat diubah menjadi kalimat pasif.'
+      ],
+      answer: ['Benar', 'Benar', 'Salah']
+    },
+    {
+      no: 20, type: 'kategori',
+      instruction: 'Tentukan apakah setiap pernyataan di dalam tabel bernilai BENAR atau SALAH dengan memberi tanda centang (✓) pada kolom yang sesuai!',
+      stimulus: '',
+      stem: 'Perhatikan informasi mengenai jenis-jenis paragraf berdasarkan letak kalimat utamanya berikut ini!',
+      statements: [
+        'Paragraf deduktif memiliki kalimat utama yang terletak di bagian awal paragraf.',
+        'Paragraf induktif diawali dengan kalimat-kalimat penjelas khusus lalu diakhiri simpulan sebagai kalimat utama.',
+        'Paragraf campuran hanya berisi kalimat penjelas tanpa memiliki kalimat utama sama sekali.'
+      ],
+      answer: ['Benar', 'Benar', 'Salah']
+    },
+    {
+      no: 21, type: 'kategori',
+      instruction: 'Tentukan apakah setiap pernyataan di dalam tabel bernilai BENAR atau SALAH dengan memberi tanda centang (✓) pada kolom yang sesuai!',
+      stimulus: '',
+      stem: 'Cermati aturan penulisan kata baku dan tidak baku dalam bahasa Indonesia berikut ini!',
+      statements: [
+        "Kata 'apotek', 'nasihat', dan 'aktivitas' merupakan bentuk kata baku sesuai Kamus Besar Bahasa Indonesia (KBBI).",
+        "Kata 'antri', 'ijin', dan 'praktek' adalah bentuk kata baku yang tepat digunakan dalam surat resmi.",
+        "Kata 'kreativitas' berasal dari kata dasar 'kreatif' yang mendapat akhiran '-itas' sehingga penulisannya menggunakan huruf 'v'."
+      ],
+      answer: ['Benar', 'Salah', 'Benar']
+    },
+
+    // BAGIAN C: PG KOMPLEKS - MCMA (22 - 30)
+    {
+      no: 22, type: 'mcma',
+      instruction: 'Setiap soal memiliki 3 (tiga) opsi jawaban. Pilihlah 2 (DUA) jawaban yang benar dengan memberi tanda centang (✓) pada kotak di depan pilihan jawaban yang tepat!',
+      stimulus: '<strong>Bacalah teks eksplanasi berikut untuk menjawab soal nomor 22 sampai 24!</strong>' + stim22_24,
+      stem: 'Berdasarkan paragraf pertama, dua sumber utama penghasil gas penyebab hujan asam adalah .... <strong>(Pilih 2 jawaban benar)</strong>',
+      options: [
+        'Asap hasil pembakaran bahan bakar fosil dari pabrik industri dan kendaraan bermotor',
+        'Penguapan air laut yang terkena sinar matahari sepanjang musim kemarau',
+        'Emisi gas sulfur dioksida dan nitrogen oksida dari aktivitas pembangkit listrik'
+      ],
+      answer: [0, 2]
+    },
+    {
+      no: 23, type: 'mcma',
+      instruction: 'Setiap soal memiliki 3 (tiga) opsi jawaban. Pilihlah 2 (DUA) jawaban yang benar dengan memberi tanda centang (✓) pada kotak di depan pilihan jawaban yang tepat!',
+      stimulus: '<strong>Bacalah teks eksplanasi berikut untuk menjawab soal nomor 22 sampai 24!</strong>' + stim22_24,
+      stem: 'Dua dampak negatif hujan asam terhadap lingkungan dan benda mati sesuai isi paragraf kedua adalah .... <strong>(Pilih 2 jawaban benar)</strong>',
+      options: [
+        'Menyebabkan pelapukan bangunan dan mempercepat perkaratan struktur besi',
+        'Meningkatkan kesuburan tanah pertanian secara alami dalam jangka panjang',
+        'Merusak jaringan daun tumbuhan serta membahayakan kehidupan ikan di danau'
+      ],
+      answer: [0, 2]
+    },
+    {
+      no: 24, type: 'mcma',
+      instruction: 'Setiap soal memiliki 3 (tiga) opsi jawaban. Pilihlah 2 (DUA) jawaban yang benar dengan memberi tanda centang (✓) pada kotak di depan pilihan jawaban yang tepat!',
+      stimulus: '<strong>Bacalah teks eksplanasi berikut untuk menjawab soal nomor 22 sampai 24!</strong>' + stim22_24,
+      stem: 'Dua pernyataan yang tepat mengenai ciri kebahasaan dan struktur teks eksplanasi di atas adalah .... <strong>(Pilih 2 jawaban benar)</strong>',
+      options: [
+        'Menggunakan istilah ilmiah seperti atmosfer, senyawa, dan emisi',
+        'Memuat hubungan sebab-akibat mengenai proses terjadinya suatu fenomena alam',
+        'Menggunakan banyak kalimat perintah dan ajakan seperti teks iklan'
+      ],
+      answer: [0, 1]
+    },
+    {
+      no: 25, type: 'mcma',
+      instruction: 'Setiap soal memiliki 3 (tiga) opsi jawaban. Pilihlah 2 (DUA) jawaban yang benar dengan memberi tanda centang (✓) pada kotak di depan pilihan jawaban yang tepat!',
+      stimulus: `<p><strong>Perhatikan kalimat-kalimat bermajas berikut!</strong></p><p>(1) Angin malam berbisik lembut menyampaikan salam rindu kepada dedaunan.</p><p>(2) Suara teriakannya menggelegar hingga membelah angkasa raya.</p><p>(3) Ombak di pantai itu berlarian saling berkejaran menuju bibir pasir.</p>`,
+      noIndent: true,
+      stem: 'Dua kalimat yang menggunakan majas personifikasi (menginsankan benda mati) ditunjukkan oleh nomor .... <strong>(Pilih 2 jawaban benar)</strong>',
+      options: [
+        'Kalimat nomor (1)',
+        'Kalimat nomor (2)',
+        'Kalimat nomor (3)'
+      ],
+      answer: [0, 2]
+    },
+    {
+      no: 26, type: 'mcma',
+      instruction: 'Setiap soal memiliki 3 (tiga) opsi jawaban. Pilihlah 2 (DUA) jawaban yang benar dengan memberi tanda centang (✓) pada kotak di depan pilihan jawaban yang tepat!',
+      stimulus: `<p><strong>Cermati kalimat rumpang berikut!</strong></p><p>"Warga Kampung Pelangi bekerja bakti membersihkan selokan .................... lingkungan tetap bersih .................... terhindar dari wabah demam berdarah."</p>`,
+      noIndent: true,
+      stem: 'Dua kata hubung (konjungsi) yang tepat untuk melengkapi bagian rumpang secara berurutan adalah .... <strong>(Pilih 2 jawaban benar)</strong>',
+      options: [
+        'agar (pada bagian pertama) dan serta (pada bagian kedua)',
+        'supaya (pada bagian pertama) dan sehingga (pada bagian kedua)',
+        'tetapi (pada bagian pertama) dan melainkan (pada bagian kedua)'
+      ],
+      answer: [0, 1]
+    },
+    {
+      no: 27, type: 'mcma',
+      instruction: 'Setiap soal memiliki 3 (tiga) opsi jawaban. Pilihlah 2 (DUA) jawaban yang benar dengan memberi tanda centang (✓) pada kotak di depan pilihan jawaban yang tepat!',
+      stimulus: '',
+      stem: 'Perhatikan penulisan tanda baca dalam kalimat langsung berikut!<br>Dua kalimat langsung yang penulisan tanda bacanya sudah sesuai dengan kaidah EYD V adalah .... <strong>(Pilih 2 jawaban benar)</strong>',
+      options: [
+        '"Jangan lupa membawa payung karena langit tampak mendung," pesan Ibu kepada Dika.',
+        'Ayah bertanya, "Kapan perlombaan cerdas cermat tingkat kecamatan dilaksanakan?"',
+        '"Besok pagi kita akan berangkat pukul enam tepat", kata Kak Rina.'
+      ],
+      answer: [0, 1]
+    },
+    {
+      no: 28, type: 'mcma',
+      instruction: 'Setiap soal memiliki 3 (tiga) opsi jawaban. Pilihlah 2 (DUA) jawaban yang benar dengan memberi tanda centang (✓) pada kotak di depan pilihan jawaban yang tepat!',
+      stimulus: `<p><strong>Bacalah kutipan puisi berikut!</strong></p><p>Di ujung senja langit merona jingga,<br>Burung-burung pulang menyusuri mega,<br>Lelah seharian mengepakkan sayap di udara,<br>Menyambut damai di pelukan sarang tercinta.</p>`,
+      noIndent: true,
+      stem: 'Dua citraan (imaji) yang dominan dalam kutipan puisi di atas adalah .... <strong>(Pilih 2 jawaban benar)</strong>',
+      options: [
+        "Citraan penglihatan (visual), terlihat pada larik 'langit merona jingga'",
+        'Citraan pendengaran (auditif), terlihat pada suara kicauan yang riuh',
+        "Citraan gerak (kinestetik), terlihat pada larik 'mengepakkan sayap di udara'"
+      ],
+      answer: [0, 2]
+    },
+    {
+      no: 29, type: 'mcma',
+      instruction: 'Setiap soal memiliki 3 (tiga) opsi jawaban. Pilihlah 2 (DUA) jawaban yang benar dengan memberi tanda centang (✓) pada kotak di depan pilihan jawaban yang tepat!',
+      stimulus: `<p><strong>Perhatikan bagian-bagian surat resmi berikut!</strong></p><p>(1) Kepala surat (kop surat)</p><p>(2) Salam pembuka yang santai seperti "Halo, apa kabar?"</p><p>(3) Nomor surat, lampiran, dan perihal</p><p>(4) Bahasa gaul sehari-hari agar terasa akrab</p>`,
+      noIndent: true,
+      stem: 'Dua unsur wajib yang membedakan surat resmi dengan surat pribadi adalah .... <strong>(Pilih 2 jawaban benar)</strong>',
+      options: [
+        'Nomor (1) Kepala surat (kop surat)',
+        'Nomor (2) Salam pembuka yang santai',
+        'Nomor (3) Nomor surat, lampiran, dan perihal'
+      ],
+      answer: [0, 2]
+    },
+    {
+      no: 30, type: 'mcma',
+      instruction: 'Setiap soal memiliki 3 (tiga) opsi jawaban. Pilihlah 2 (DUA) jawaban yang benar dengan memberi tanda centang (✓) pada kotak di depan pilihan jawaban yang tepat!',
+      stimulus: `<p><strong>Perhatikan kalimat berikut!</strong></p><p>"Para hadirin sekalian dimohon berdiri sejenak untuk menyanyikan lagu Indonesia Raya."</p>`,
+      noIndent: true,
+      stem: 'Kalimat tersebut tidak efektif karena pemborosan kata. Dua perbaikan kalimat efektif yang tepat adalah .... <strong>(Pilih 2 jawaban benar)</strong>',
+      options: [
+        'Hadirin dimohon berdiri sejenak untuk menyanyikan lagu Indonesia Raya.',
+        'Para hadirin sekalian semuanya dimohon berdiri sejenak menyanyikan lagu Indonesia Raya.',
+        'Bapak dan Ibu hadirin dimohon berdiri sejenak untuk menyanyikan lagu Indonesia Raya.'
+      ],
+      answer: [0, 2]
+    }
+  ];
+
+  // State Aplikasi
+  let studentData = { nama: '', nisn: '' };
+  let currentQuestionIndex = 0;
+  let userAnswers = new Array(30).fill(null);
+  let doubtStatus = new Array(30).fill(false);
+  let timeRemaining = 75 * 60; // 75 menit dalam detik
+  let timerInterval = null;
+
+  // 1. Validasi Login & Token
+  function validateLogin() {
+    const nama = document.getElementById('input-nama').value.trim();
+    const nisn = document.getElementById('input-nisn').value.trim();
+    const token = document.getElementById('input-token').value.trim();
+    const errorBox = document.getElementById('login-error');
+
+    if (!nama || !nisn) {
+      errorBox.textContent = 'Harap lengkapi Nama dan NISN terlebih dahulu.';
+      errorBox.style.display = 'block';
+      return;
+    }
+
+    if (token !== 'VL3URA') {
+      errorBox.textContent = 'Maaf, token yang Anda masukkan salah. Silakan ulangi Kembali.';
+      errorBox.style.display = 'block';
+      return;
+    }
+
+    errorBox.style.display = 'none';
+    studentData = { nama, nisn };
+
+    // Tampilkan Pop-up Identitas & Petunjuk
+    document.getElementById('modal-identity-info').innerHTML = `
+      <div><strong>Nama Peserta :</strong> ${studentData.nama}</div>
+      <div><strong>NISN :</strong> ${studentData.nisn}</div>
+      <div><strong>Sekolah :</strong> UPT SD NEGERI SUGIHARJO 1</div>
+    `;
+    document.getElementById('instruction-modal').style.display = 'flex';
+  }
+
+  // 2. Mulai Ujian
+  function startExam() {
+    document.getElementById('instruction-modal').style.display = 'none';
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('exam-screen').style.display = 'flex';
+
+    document.getElementById('topbar-student-name').textContent = `Peserta: ${studentData.nama} (${studentData.nisn})`;
+
+    initNavigationGrid();
+    loadQuestion(0);
+    startTimer();
+  }
+
+  // Timer 75 Menit
+  function startTimer() {
+    timerInterval = setInterval(() => {
+      timeRemaining--;
+      if (timeRemaining <= 0) {
+        clearInterval(timerInterval);
+        alert('Waktu pengerjaan telah habis! Ujian akan otomatis diselesaikan.');
+        finishExam();
+        return;
+      }
+      const minutes = Math.floor(timeRemaining / 60);
+      const seconds = timeRemaining % 60;
+      document.getElementById('timer-display').textContent =
+        `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+    }, 1000);
+  }
+
+  // Inisialisasi Grid Nomor Soal 1-30
+  function initNavigationGrid() {
+    const grid = document.getElementById('nav-grid-container');
+    grid.innerHTML = '';
+    for (let i = 0; i < 30; i++) {
+      const btn = document.createElement('button');
+      btn.className = 'nav-btn';
+      btn.textContent = i + 1;
+      btn.id = `nav-btn-${i}`;
+      btn.onclick = () => loadQuestion(i);
+      grid.appendChild(btn);
+    }
+  }
+
+  // Cek apakah soal sudah terisi jawaban
+  function isQuestionAnswered(index) {
+    const q = questions[index];
+    const ans = userAnswers[index];
+    if (ans === null) return false;
+
+    if (q.type === 'pg') {
+      return ans !== null;
+    } else if (q.type === 'mcma') {
+      return Array.isArray(ans) && ans.length > 0;
+    } else if (q.type === 'kategori') {
+      return Array.isArray(ans) && ans.some(val => val !== null);
+    }
+    return false;
+  }
+
+  // Perbarui Warna Menu Nomor Soal
+  function updateNavigationColors() {
+    for (let i = 0; i < 30; i++) {
+      const btn = document.getElementById(`nav-btn-${i}`);
+      btn.className = 'nav-btn'; // Reset
+
+      if (i === currentQuestionIndex) {
+        btn.classList.add('active');
+      } else if (doubtStatus[i]) {
+        btn.classList.add('doubt');
+      } else if (isQuestionAnswered(i)) {
+        btn.classList.add('answered');
+      }
+    }
+  }
+
+  // Muat Soal ke Layar
+  function loadQuestion(index) {
+    currentQuestionIndex = index;
+    const q = questions[index];
+
+    document.getElementById('q-number-title').textContent = `Soal Nomor ${q.no}`;
+
+    // Badge Tipe Soal
+    let typeText = 'Pilihan Ganda';
+    if (q.type === 'kategori') typeText = 'Pilihan Ganda Kategori (Benar / Salah)';
+    if (q.type === 'mcma') typeText = 'Pilihan Ganda Kompleks (MCMA)';
+    document.getElementById('q-type-badge').textContent = typeText;
+
+    // Petunjuk Soal
+    document.getElementById('q-instruction-box').innerHTML = q.instruction;
+
+    // Stimulus
+    const stimBox = document.getElementById('q-stimulus-box');
+    if (q.stimulus) {
+      stimBox.style.display = 'block';
+      stimBox.innerHTML = q.stimulus;
+      if (q.noIndent) {
+        stimBox.classList.add('no-indent');
+      } else {
+        stimBox.classList.remove('no-indent');
+      }
+    } else {
+      stimBox.style.display = 'none';
+    }
+
+    // Pokok Soal
+    document.getElementById('q-stem-box').innerHTML = q.stem;
+
+    // Render Opsi Jawaban Sesuai Tipe Soal
+    const optionsBox = document.getElementById('q-options-box');
+    optionsBox.innerHTML = '';
+
+    if (q.type === 'pg') {
+      const letters = ['A', 'B', 'C', 'D'];
+      const container = document.createElement('div');
+      container.className = 'pg-options';
+
+      q.options.forEach((optText, optIdx) => {
+        const item = document.createElement('div');
+        item.className = 'pg-option-item';
+        if (userAnswers[index] === optIdx) {
+          item.classList.add('selected');
+        }
+        item.onclick = () => selectPgOption(optIdx);
+
+        item.innerHTML = `
+          <div class="pg-circle">${letters[optIdx]}</div>
+          <div class="option-text">${optText}</div>
+        `;
+        container.appendChild(item);
+      });
+      optionsBox.appendChild(container);
+
+    } else if (q.type === 'mcma') {
+      const container = document.createElement('div');
+      container.className = 'mcma-options';
+      const currentAns = Array.isArray(userAnswers[index]) ? userAnswers[index] : [];
+
+      q.options.forEach((optText, optIdx) => {
+        const isSelected = currentAns.includes(optIdx);
+        const item = document.createElement('div');
+        item.className = 'mcma-option-item' + (isSelected ? ' selected' : '');
+        item.onclick = () => toggleMcmaOption(optIdx);
+
+        item.innerHTML = `
+          <div class="mcma-box">${isSelected ? '✓' : ''}</div>
+          <div class="option-text">${optText}</div>
+        `;
+        container.appendChild(item);
+      });
+      optionsBox.appendChild(container);
+
+    } else if (q.type === 'kategori') {
+      const currentAns = Array.isArray(userAnswers[index]) ? userAnswers[index] : [null, null, null];
+      const table = document.createElement('table');
+      table.className = 'cat-table';
+
+      let tbodyHtml = `
+        <thead>
+          <tr>
+            <th>Pernyataan</th>
+            <th>Benar</th>
+            <th>Salah</th>
+          </tr>
+        </thead>
+        <tbody>
+      `;
+
+      q.statements.forEach((stmt, stmtIdx) => {
+        const val = currentAns[stmtIdx];
+        const isBenar = val === 'Benar';
+        const isSalah = val === 'Salah';
+
+        tbodyHtml += `
+          <tr>
+            <td>${stmt}</td>
+            <td class="cat-check-cell ${isBenar ? 'selected' : ''}" onclick="selectCategoryOption(${stmtIdx}, 'Benar')">
+              <span class="cat-check-box">${isBenar ? '✓' : ''}</span>
+            </td>
+            <td class="cat-check-cell ${isSalah ? 'selected' : ''}" onclick="selectCategoryOption(${stmtIdx}, 'Salah')">
+              <span class="cat-check-box">${isSalah ? '✓' : ''}</span>
+            </td>
+          </tr>
+        `;
+      });
+
+      tbodyHtml += `</tbody>`;
+      table.innerHTML = tbodyHtml;
+      optionsBox.appendChild(table);
+    }
+
+    // Tampilkan tombol "Selesai" di kanan bawah hanya pada soal terakhir (Nomor 30)
+    const btnFinish = document.getElementById('btn-finish-exam');
+    if (index === 29) {
+      btnFinish.style.display = 'inline-block';
+    } else {
+      btnFinish.style.display = 'none';
+    }
+
+    updateNavigationColors();
+  }
+
+  // Simpan Jawaban PG Tunggal
+  function selectPgOption(optIdx) {
+    userAnswers[currentQuestionIndex] = optIdx;
+    loadQuestion(currentQuestionIndex);
+  }
+
+  // Simpan Jawaban MCMA
+  function toggleMcmaOption(optIdx) {
+    let currentAns = Array.isArray(userAnswers[currentQuestionIndex]) ? [...userAnswers[currentQuestionIndex]] : [];
+    const pos = currentAns.indexOf(optIdx);
+    if (pos > -1) {
+      currentAns.splice(pos, 1);
+    } else {
+      currentAns.push(optIdx);
+    }
+    userAnswers[currentQuestionIndex] = currentAns;
+    loadQuestion(currentQuestionIndex);
+  }
+
+  // Simpan Jawaban Kategori (Benar/Salah)
+  function selectCategoryOption(stmtIdx, choice) {
+    let currentAns = Array.isArray(userAnswers[currentQuestionIndex]) ? [...userAnswers[currentQuestionIndex]] : [null, null, null];
+    currentAns[stmtIdx] = choice;
+    userAnswers[currentQuestionIndex] = currentAns;
+    loadQuestion(currentQuestionIndex);
+  }
+
+  // Tombol Lewati (Pindah ke soal berikutnya)
+  function skipQuestion() {
+    if (currentQuestionIndex < 29) {
+      loadQuestion(currentQuestionIndex + 1);
+    } else {
+      loadQuestion(0);
+    }
+  }
+
+  // Tombol Ragu-ragu
+  function toggleDoubt() {
+    doubtStatus[currentQuestionIndex] = !doubtStatus[currentQuestionIndex];
+    updateNavigationColors();
+  }
+
+  // Konfirmasi Selesai
+  function confirmFinishExam() {
+    const yakin = confirm('Apakah Anda yakin ingin mengakhiri ujian dan melihat nilai akhir?');
+    if (yakin) {
+      finishExam();
+    }
+  }
+
+  // Hitung Nilai & Tampilkan Layar Akhir
+  function finishExam() {
+    clearInterval(timerInterval);
+
+    let correctCount = 0;
+
+    questions.forEach((q, idx) => {
+      const uAns = userAnswers[idx];
+      if (!uAns && uAns !== 0) return;
+
+      if (q.type === 'pg') {
+        if (uAns === q.answer) {
+          correctCount++;
+        }
+      } else if (q.type === 'kategori') {
+        // Aturan: 3 pernyataan harus benar semua, jika ada yang salah tidak dapat nilai
+        if (
+          Array.isArray(uAns) &&
+          uAns.length === 3 &&
+          uAns[0] === q.answer[0] &&
+          uAns[1] === q.answer[1] &&
+          uAns[2] === q.answer[2]
+        ) {
+          correctCount++;
+        }
+      } else if (q.type === 'mcma') {
+        // Harus memilih tepat 2 opsi yang benar
+        if (Array.isArray(uAns) && uAns.length === q.answer.length) {
+          const sortedUser = [...uAns].sort();
+          const sortedKey = [...q.answer].sort();
+          if (sortedUser.every((val, i) => val === sortedKey[i])) {
+            correctCount++;
+          }
+        }
+      }
+    });
+
+    // Rumus Nilai: (Jumlah Jawaban Benar x 100) / 30 dengan 2 desimal
+    const finalScore = ((correctCount * 100) / 30).toFixed(2);
+
+    document.getElementById('exam-screen').style.display = 'none';
+    document.getElementById('result-screen').style.display = 'flex';
+
+    document.getElementById('final-score-display').textContent = finalScore;
+    document.getElementById('result-student-details').innerHTML = `
+      <strong>Nama Peserta:</strong> ${studentData.nama} &nbsp;|&nbsp;
+      <strong>NISN:</strong> ${studentData.nisn} <br>
+      <strong>Jawaban Benar:</strong> ${correctCount} dari 30 soal
+    `;
+  }
+</script>
+
+</body>
+</html>
+```[cite: 8, 9]
